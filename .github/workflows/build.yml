@@ -8,9 +8,9 @@ jobs:
       - run: |
           unzip -o PhoneGuardApp.zip
           sed -i 's/1.9.22/1.9.0/g' build.gradle
-          python3 -c 'import glob; [open(f,"w").write(open(f).read().replace("xmlns:android=\"http://android.com\"", "xmlns:android=\"http://schemas." + "https://android.com\"")) for f in glob.glob("app/src/**/*.xml", recursive=True)]'
+          python3 -c 'import glob, re; u="http://schemas."+"android.com"+"/apk/res/android"; [open(f,"w").write(re.sub(r"xmlns:android=\"[^\"]*\"", f"xmlns:android=\"{u}\"", open(f).read())) for f in glob.glob("app/src/**/*.xml", recursive=True)]'
       - uses: actions/setup-java@v4
         with: { java-version: "17", distribution: "temurin" }
-      - run: gradle wrapper --gradle-version 8.4 && chmod +x gradlew && ./gradlew assembleDebug
+      - run: gradle wrapper --gradle-version 8.4 && chmod +x gradlew && ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: PhoneGuard-APK, path: app/build/outputs/apk/debug/app-debug.apk }
