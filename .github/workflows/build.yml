@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o PhoneGuardApp.zip
+      - run: |
+          unzip -o PhoneGuardApp.zip
+          find app/src -name "*.xml" -exec sed -i 's|xmlns:android="[^"]*"|xmlns:android="http://android.com"|g' {} +
       - uses: actions/setup-java@v4
         with: { java-version: "17", distribution: "temurin" }
       - run: gradle wrapper --gradle-version 8.4 && chmod +x gradlew && ./gradlew assembleDebug
