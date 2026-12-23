@@ -7,6 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -o PhoneGuardApp.zip
+          echo "android.useAndroidX=true" > gradle.properties
           sed -i 's/1.9.22/1.9.24/g' build.gradle
           python3 -c 'import glob, re; u="http://schemas."+"android.com"+"/apk/res/android"; [open(f,"w").write(re.sub(r"xmlns:android=\"[^\"]*\"", f"xmlns:android=\"{u}\"", open(f).read())) for f in glob.glob("app/src/**/*.xml", recursive=True)]'
       - uses: actions/setup-java@v4
