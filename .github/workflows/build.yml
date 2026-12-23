@@ -9,6 +9,14 @@ jobs:
           unzip -o PhoneGuardApp.zip
           echo "android.useAndroidX=true" > gradle.properties
           sed -i 's/1.9.22/1.9.24/g' build.gradle
+          mkdir -p app/src/main/res/values
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">Phone Guard</string>
+              <string name="accessibility_desc">Keeps Data and Hotspot ON</string>
+          </resources>
+          EOF
           python3 -c 'import glob; u="http://schemas."+"android.com"+"/apk/res/android"; [open(f,"w").write(open(f).read().replace("http://android.com", u)) for f in glob.glob("app/src/**/*.xml", recursive=True)]'
       - uses: actions/setup-java@v4
         with: { java-version: "17", distribution: "temurin" }
